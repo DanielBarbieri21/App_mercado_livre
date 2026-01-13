@@ -195,7 +195,18 @@ docker-compose up
 5. Abra um Pull Request
 
 
-## 👨‍💻 Engenheiro Daniel Barbieri
+---
+
+🛠️ **Software desenvolvido por Daniel Barbieri**  
+Engenheiro de Software | Full Stack Developer  
+
+Código construído com foco em eficiência, organização, escalabilidade e boas práticas de desenvolvimento.
+
+🌐 GitHub: https://github.com/DanielBarbieri21  
+💼 LinkedIn: https://www.linkedin.com/in/daniel-barbieri-4990462a/
+
+---
+
 
 Desenvolvido como projeto completo de e-commerce estilo Mercado Livre.
 
