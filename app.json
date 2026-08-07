@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "EComerce",
-    "slug": "EComerce",
-    "version": "1.0.0",
+    "name": "Mercado Livre Showcase",
+    "slug": "mercado-livre-showcase",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "ecomerce",
@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.danielbarbieri21.mercadolivreshowcase"
     },
     "web": {
       "output": "static",
@@ -33,9 +34,9 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#FFE600",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#242424"
           }
         }
       ]
@@ -43,6 +44,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "0ea5630c-9f8c-41eb-a2da-1caba2520f32"
+      }
     }
   }
 }

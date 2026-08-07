@@ -1,112 +1,15 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+const categories = ['Todos', 'Eletrônicos', 'Casa', 'Moda', 'Games', 'Esportes', 'Beleza'];
+const results = ['Celular Galaxy S23 128GB', 'Notebook ultrafino 15 polegadas', 'Cadeira ergonômica para escritório', 'Kit ferramentas profissional'];
 
-export default function TabTwoScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
-  );
+export default function ExploreScreen() {
+  const [term, setTerm] = useState('');
+  const [selected, setSelected] = useState('Todos');
+  const filtered = results.filter((item) => item.toLowerCase().includes(term.toLowerCase()));
+  return <View style={styles.root}><View style={styles.top}><Text style={styles.title}>Buscar produtos</Text><Text style={styles.subtitle}>Encontre tudo em um só lugar</Text><View style={styles.search}><MaterialIcons name="search" size={22} color="#737373" /><TextInput value={term} onChangeText={setTerm} placeholder="O que você está procurando?" placeholderTextColor="#737373" style={styles.input} /></View></View><ScrollView contentContainerStyle={styles.content}><Text style={styles.label}>Categorias</Text><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>{categories.map((item) => <Pressable key={item} onPress={() => setSelected(item)} style={[styles.chip, selected === item && styles.chipSelected]}><Text style={[styles.chipText, selected === item && styles.chipTextSelected]}>{item}</Text></Pressable>)}</ScrollView><View style={styles.resultHeader}><Text style={styles.resultTitle}>{term ? `Resultados para “${term}”` : 'Sugestões para você'}</Text><Text style={styles.count}>{filtered.length} itens</Text></View>{filtered.map((item, index) => <Pressable key={item} style={styles.result} onPress={() => setTerm(item)}><View style={styles.resultIcon}><MaterialIcons name={index % 2 ? 'laptop-mac' : 'shopping-bag'} size={23} color="#3483FA" /></View><View style={styles.resultCopy}><Text style={styles.resultName}>{item}</Text><Text style={styles.resultMeta}>Ver ofertas disponíveis</Text></View><MaterialIcons name="chevron-right" size={22} color="#999" /></Pressable>)}{filtered.length === 0 && <View style={styles.empty}><MaterialIcons name="search-off" size={42} color="#AAA" /><Text style={styles.emptyTitle}>Nenhum produto encontrado</Text><Text style={styles.emptyText}>Tente buscar por outro termo.</Text></View>}</ScrollView></View>;
 }
 
-const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-});
+const styles = StyleSheet.create({ root: { flex: 1, backgroundColor: '#F5F5F5' }, top: { backgroundColor: '#FFE600', paddingTop: 59, paddingHorizontal: 18, paddingBottom: 18 }, title: { color: '#242424', fontSize: 25, fontWeight: '800' }, subtitle: { color: '#555', fontSize: 13, marginTop: 4 }, search: { backgroundColor: '#FFF', borderRadius: 8, flexDirection: 'row', alignItems: 'center', height: 47, paddingHorizontal: 12, marginTop: 17 }, input: { flex: 1, color: '#242424', fontSize: 14, marginLeft: 8 }, content: { padding: 18 }, label: { color: '#242424', fontWeight: '800', fontSize: 16 }, chips: { gap: 8, paddingVertical: 13 }, chip: { borderRadius: 18, borderWidth: 1, borderColor: '#DDD', backgroundColor: '#FFF', paddingHorizontal: 14, paddingVertical: 9 }, chipSelected: { backgroundColor: '#242424', borderColor: '#242424' }, chipText: { color: '#555', fontSize: 12, fontWeight: '600' }, chipTextSelected: { color: '#FFF' }, resultHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 17, marginBottom: 10 }, resultTitle: { color: '#242424', fontSize: 17, fontWeight: '800' }, count: { color: '#737373', fontSize: 12 }, result: { backgroundColor: '#FFF', borderRadius: 9, padding: 13, flexDirection: 'row', alignItems: 'center', marginBottom: 9 }, resultIcon: { backgroundColor: '#E8F0FE', borderRadius: 9, width: 46, height: 46, alignItems: 'center', justifyContent: 'center' }, resultCopy: { flex: 1, marginLeft: 12 }, resultName: { color: '#242424', fontSize: 14, fontWeight: '700' }, resultMeta: { color: '#737373', fontSize: 12, marginTop: 4 }, empty: { alignItems: 'center', marginTop: 70 }, emptyTitle: { color: '#242424', fontWeight: '700', fontSize: 16, marginTop: 12 }, emptyText: { color: '#737373', fontSize: 13, marginTop: 5 } });

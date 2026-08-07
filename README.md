@@ -1,216 +1,78 @@
-# 🛒 E-COMMERCE MERCADO LIVRE - React Native
+# Mercado Livre Showcase
 
-App e-commerce completo estilo Mercado Livre, desenvolvido em React Native com Expo e backend NestJS.
+Aplicativo mobile de marketplace desenvolvido com React Native, Expo e TypeScript. O projeto simula uma experiência de compra moderna, com foco em descoberta de produtos, navegação fluida e interface visual inspirada em plataformas de e-commerce.
 
-## 🎨 Design
+## Visão geral
 
-- **Tema:** Preto (#0D0D0D) + Amarelo (#FFD400)
-- **Estilo:** Moderno, escuro, com destaque amarelo
-- **UX:** Inspirado no Mercado Livre
+Este projeto foi criado como uma vitrine funcional de frontend para demonstrar a estrutura de um app de marketplace, incluindo navegação entre telas, componentes reutilizáveis, estado local e uma identidade visual consistente.
 
-## 🚀 Tecnologias
+## Funcionalidades
 
-### Frontend
-- React Native + Expo
+- Home com identidade visual de marketplace, busca e localização de entrega
+- Banner de ofertas, categorias e cards de produtos com imagens remotas
+- Favoritos e carrinho com feedback visual imediato
+- Tela de busca com filtros por categoria, sugestões e estado vazio
+- Navegação responsiva para Android, iOS e Web com Expo Router
+- Tema consistente com tokens de cor e acessibilidade básica em ações interativas
+
+## Tecnologias
+
+- React Native 0.81
+- Expo 54
+- Expo Router
 - TypeScript
-- Expo Router (navegação)
-- TanStack Query (cache/API)
-- Zustand (estado global)
-- Axios (HTTP client)
+- Expo Image
+- Material Icons
 
-### Backend
-- NestJS
-- Prisma ORM
-- PostgreSQL
-- JWT Authentication
-- Swagger (documentação)
+## Estrutura do projeto
 
-## 📁 Estrutura do Projeto
+- app/ — telas e rotas do aplicativo
+- components/ — componentes reutilizáveis
+- constants/ — tokens e valores compartilhados
+- hooks/ — lógica de tema e comportamento reutilizável
+- assets/ — imagens e recursos visuais
 
-```
-EComerce/
-├── app/                    # Telas (Expo Router)
-│   ├── (tabs)/            # Tabs principais
-│   ├── product/           # Detalhes do produto
-│   └── checkout/          # Checkout
-├── src/
-│   ├── components/        # Componentes reutilizáveis
-│   ├── services/          # Serviços de API
-│   ├── store/             # Estado global (Zustand)
-│   ├── types/             # TypeScript types
-│   └── utils/             # Utilitários
-├── backend/               # Backend NestJS
-│   ├── src/
-│   │   ├── auth/          # Autenticação
-│   │   ├── products/      # Produtos
-│   │   ├── orders/        # Pedidos
-│   │   └── ...
-│   └── prisma/            # Schema do banco
-└── constants/             # Constantes (tema, etc)
-```
+## Como executar localmente
 
-## 🛠️ Instalação
-
-### Frontend
+1. Instale as dependências:
 
 ```bash
-# Instalar dependências
 npm install
+```
 
-# Iniciar app
+2. Inicie o projeto:
+
+```bash
 npm start
 ```
 
-### Backend
+3. Acesse o app por:
+
+- Expo Go no celular
+- emulador Android/iOS
+- navegador Web
+
+Atalhos disponíveis no terminal do Expo:
+
+- `a` para Android
+- `i` para iOS
+- `w` para Web
+
+## Scripts disponíveis
 
 ```bash
-cd backend
-
-# Instalar dependências
-npm install
-
-# Configurar .env (copiar de .env.example)
-cp .env.example .env
-
-# Configurar DATABASE_URL no .env
-# DATABASE_URL="postgresql://user:password@localhost:5432/ecommerce"
-
-# Executar migrations
-npm run prisma:migrate
-
-# Gerar Prisma Client
-npm run prisma:generate
-
-# Iniciar servidor
-npm run start:dev
+npm start
+npm run android
+npm run ios
+npm run web
+npm run lint
 ```
 
-## 📱 Funcionalidades
+## Próximos passos
 
-### ✅ Implementado
-- [x] Autenticação (JWT)
-- [x] Listagem de produtos
-- [x] Detalhes do produto
-- [x] Carrinho de compras
-- [x] Checkout básico
-- [x] Tema preto + amarelo
-- [x] Componentes UI reutilizáveis
-- [x] Backend completo (NestJS)
-- [x] Modelagem do banco (Prisma)
+Esta versão funciona como uma demonstração visual e de interação. Os próximos passos incluem conectar os dados a uma API real, implementar autenticação, checkout e pedidos, além de adicionar testes e publicação por EAS.
 
-### 🚧 Em Desenvolvimento
-- [ ] Telas de autenticação completas
-- [ ] Integração real com API
-- [ ] Seed de dados de teste
-- [ ] Pagamentos reais
-- [ ] Notificações push
+## Autor
 
-### 📋 Planejado
-- [ ] Chat com vendedor
-- [ ] Avaliações completas
-- [ ] Cupons de desconto
-- [ ] Wishlist
-- [ ] Painel do vendedor
-- [ ] Dashboard de vendas
-
-## 🗄️ Banco de Dados
-
-O schema Prisma está em `backend/prisma/schema.prisma`.
-
-Principais entidades:
-- User (usuários)
-- Seller (vendedores)
-- Product (produtos)
-- Category (categorias)
-- Order (pedidos)
-- Payment (pagamentos)
-- Review (avaliações)
-- Address (endereços)
-
-## 🔐 Segurança
-
-- JWT + Refresh Token
-- Bcrypt para senhas
-- Validação de dados (class-validator)
-- CORS configurado
-- Guards para rotas protegidas
-
-## 📚 Documentação
-
-- **Arquitetura:** Ver `ARCHITECTURE.md`
-- **Checklist:** Ver `CHECKLIST.md`
-- **API Docs:** http://localhost:3000/api/docs (Swagger)
-
-## 🧪 Testes
-
-```bash
-# Backend
-cd backend
-npm test
-
-# Frontend
-npm test
-```
-
-## 🚀 Deploy
-
-### Frontend
-```bash
-# Build Android
-eas build --platform android
-
-# Build iOS
-eas build --platform ios
-```
-
-### Backend
-```bash
-# Docker
-docker-compose up
-
-# Ou deploy em Railway/Render/AWS
-```
-
-## 📝 Scripts Úteis
-
-### Frontend
-- `npm start` - Iniciar Expo
-- `npm run android` - Rodar no Android
-- `npm run ios` - Rodar no iOS
-- `npm run lint` - Linter
-
-### Backend
-- `npm run start:dev` - Desenvolvimento
-- `npm run build` - Build
-- `npm run prisma:migrate` - Migrations
-- `npm run prisma:studio` - Prisma Studio
-- `npm run prisma:seed` - Seed de dados
-
-## 🤝 Contribuindo
-
-1. Fork o projeto
-2. Crie uma branch (`git checkout -b feature/nova-funcionalidade`)
-3. Commit suas mudanças (`git commit -m 'Adiciona nova funcionalidade'`)
-4. Push para a branch (`git push origin feature/nova-funcionalidade`)
-5. Abra um Pull Request
-
-
----
-
-🛠️ **Software desenvolvido por Daniel Barbieri**  
-Engenheiro de Software | Full Stack Developer  
-
-Código construído com foco em eficiência, organização, escalabilidade e boas práticas de desenvolvimento.
-
-🌐 GitHub: https://github.com/DanielBarbieri21  
-💼 LinkedIn: https://www.linkedin.com/in/daniel-barbieri-4990462a/
-
----
-
-
-Desenvolvido como projeto completo de e-commerce estilo Mercado Livre.
-
----
-
-**Status:** 🚧 Em desenvolvimento ativo
-**Versão:** 1.0.0
+Daniel Barbieri  
+[GitHub](https://github.com/DanielBarbieri21) · [LinkedIn](https://www.linkedin.com/in/daniel-barbieri-4990462a/)
